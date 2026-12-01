@@ -1,42 +1,42 @@
 export const navLinks = [
-  { label: 'Home', href: '#top' },
-  { label: 'Maison', href: '#maison' },
-  { label: 'Collection', href: '#collection' },
-  { label: 'Reviews', href: '#reviews' },
+  { label: 'Trang chủ', href: '#top' },
+  { label: 'Về Zélia', href: '#maison' },
+  { label: 'Bộ sưu tập', href: '#collection' },
+  { label: 'Đánh giá', href: '#reviews' },
 ]
 
 export const heroLabels = [
-  'Timeless design',
-  'Refined details',
-  'Crafted to last',
-  'Pure elegance',
+  'Vượt thời gian',
+  'Tinh xảo',
+  'Bền bỉ',
+  'Thuần khiết',
 ]
 
 export const collectionFeature = {
   id: 'grace-ring',
-  name: 'The Grace Ring',
-  price: '$2,480',
-  material: '18k gold · old-cut diamond',
+  name: 'Nhẫn Grace',
+  price: '$2.480',
+  material: 'Vàng 18k · kim cương cổ',
   description:
-    'A hand-carved band set with a single old-cut diamond, chosen stone by stone for the way it holds light.',
+    'Nhẫn vàng 18k chạm khắc thủ công, đính một viên kim cương cổ — tuyển từng viên theo cách nó giữ ánh sáng.',
   image: '/images/collection-rings.jpg',
 }
 
 export const collectionPieces = [
   {
     id: 'aura-drops',
-    name: 'Aura Drops',
+    name: 'Bông tai Aura',
     price: '$489',
     description:
-      'Featherlight drops that catch the light and frame the neckline without asking for attention.',
+      'Bông tai nhẹ như hơi thở, bắt sáng và ôm trọn đường cổ mà không cần phô trương.',
     image: '/images/collection-earrings.jpg',
   },
   {
     id: 'fluidity-ring',
-    name: 'Fluidity Ring',
+    name: 'Nhẫn Fluidity',
     price: '$589',
     description:
-      'An organic silhouette cast from a single pour of molten gold, finished by hand on the bench.',
+      'Dáng vẻ hữu cơ đúc từ một lần rót vàng nóng chảy, rồi hoàn thiện bằng tay trên bàn nguội.',
     image: '/images/product-ring.jpg',
   },
 ]
@@ -44,25 +44,25 @@ export const collectionPieces = [
 export const collectionShelf = [
   {
     id: 'lumen-bracelet',
-    name: 'Lumen Bracelet',
-    price: '$1,240',
+    name: 'Lắc tay Lumen',
+    price: '$1.240',
     image: '/images/secondary-bracelet.jpg',
   },
   {
     id: 'nocturne-necklace',
-    name: 'Nocturne Necklace',
+    name: 'Dây chuyền Nocturne',
     price: '$960',
     image: '/images/secondary-necklace.jpg',
   },
   {
     id: 'sculpt-cuff',
-    name: 'Sculpt Cuff',
-    price: '$1,780',
+    name: 'Vòng tay Sculpt',
+    price: '$1.780',
     image: '/images/secondary-bangles.jpg',
   },
   {
     id: 'solstice-drops',
-    name: 'Solstice Drops',
+    name: 'Bông tai Solstice',
     price: '$640',
     image: '/images/earring-detail.jpg',
   },
@@ -71,20 +71,20 @@ export const collectionShelf = [
 export const bestSellers = [
   {
     id: 'signet',
-    name: 'The Grace Ring',
-    price: '$2,480',
-    material: '18k recycled gold · 0.42ct',
+    name: 'Nhẫn Grace',
+    price: '$2.480',
+    material: 'Vàng 18k tái chế · 0,42ct',
     description:
-      'Our most requested piece. A wide gold band, pavé-set by hand and finished with a soft matte interior so it sits weightless.',
+      'Mẫu được hỏi nhiều nhất của Zélia. Bản nhẫn vàng bản lớn, đính đá thủ công và hoàn thiện mặt trong nhám mờ để đeo nhẹ như không.',
     image: '/images/bestseller-product.jpg',
   },
   {
     id: 'lumen',
-    name: 'Lumen Bracelet',
-    price: '$1,240',
-    material: '18k gold · 0.18ct',
+    name: 'Lắc tay Lumen',
+    price: '$1.240',
+    material: 'Vàng 18k · 0,18ct',
     description:
-      'A fine chain of hand-linked gold, set with three graduated stones. Made to be worn every day and never taken off.',
+      'Chuỗi mắt vàng nối tay, đính ba viên đá lớn dần. Làm để đeo mỗi ngày và không cần tháo ra.',
     image: '/images/product-cuff.jpg',
   },
 ]
@@ -92,58 +92,58 @@ export const bestSellers = [
 export const craftPoints = [
   {
     n: '01',
-    title: '18k recycled gold',
-    text: 'Sourced from a single refiner in Antwerp and traced to the batch.',
+    title: 'Vàng 18k tái chế',
+    text: 'Tinh luyện từ một nhà máy duy nhất ở Antwerp, truy xuất được đến từng lô.',
   },
   {
     n: '02',
-    title: 'Conflict-free stones',
-    text: 'Every diamond arrives with its own certificate and origin record.',
+    title: 'Đá quý không xung đột',
+    text: 'Mỗi viên kim cương đều có chứng thư và hồ sơ nguồn gốc riêng.',
   },
   {
     n: '03',
-    title: 'Lifetime care',
-    text: 'Cleaning, resizing and re-polishing, at no cost, for as long as you own it.',
+    title: 'Chăm sóc trọn đời',
+    text: 'Vệ sinh, chỉnh size và đánh bóng lại, miễn phí, trong suốt thời gian bạn sở hữu.',
   },
 ]
 
 export const testimonials = [
   {
     quote:
-      'My jewelry has never felt this special. The designs are elegant, beautifully crafted, and effortlessly timeless. Each piece has quickly become a favorite part of my everyday style.',
-    name: 'Sophia M.',
-    meta: 'Collector since 2019',
-    initials: 'SM',
+      'Trang sức của tôi chưa bao giờ đặc biệt đến thế. Thiết kế thanh lịch, chế tác tinh xảo và vượt thời gian. Mỗi món đều nhanh chóng trở thành phần yêu thích trong phong cách hằng ngày của tôi.',
+    name: 'Minh Thư',
+    meta: 'Khách hàng từ 2019',
+    initials: 'MT',
     rating: '4.9',
   },
   {
     quote:
-      'I came in for one ring and left with a piece I will hand to my daughter. The finish is so quiet that people notice it before they notice the stone.',
-    name: 'Amelia R.',
-    meta: 'Collector since 2021',
-    initials: 'AR',
+      'Tôi đến để xem một chiếc nhẫn và rời đi với món trang sức sẽ trao lại cho con gái mình. Bề mặt phẳng lì đến mức người ta nhận ra nó trước cả viên đá.',
+    name: 'Hà Linh',
+    meta: 'Khách hàng từ 2021',
+    initials: 'HL',
     rating: '5.0',
   },
   {
     quote:
-      'The atelier resized my grandmother\u2019s band and reset the stone without losing a single detail. It came back looking like it was always meant to be that way.',
-    name: 'Noor H.',
-    meta: 'Collector since 2016',
-    initials: 'NH',
+      'Xưởng đã chỉnh lại chiếc nhẫn của bà tôi và đặt lại viên đá mà không làm mất một chi tiết nào. Nó trở về như thể vốn dĩ phải như vậy.',
+    name: 'Ngọc Anh',
+    meta: 'Khách hàng từ 2016',
+    initials: 'NA',
     rating: '4.8',
   },
 ]
 
 export const footerShop = [
-  { label: 'Rings', href: '#collection' },
-  { label: 'Necklaces', href: '#collection' },
-  { label: 'Earrings', href: '#collection' },
-  { label: 'Bracelets', href: '#collection' },
+  { label: 'Nhẫn', href: '#collection' },
+  { label: 'Dây chuyền', href: '#collection' },
+  { label: 'Bông tai', href: '#collection' },
+  { label: 'Lắc tay', href: '#collection' },
 ]
 
 export const footerMaison = [
-  { label: 'Our story', href: '#maison' },
-  { label: 'Collections', href: '#collection' },
-  { label: 'Craftsmanship', href: '#craft' },
-  { label: 'Jewelry journal', href: '#reviews' },
+  { label: 'Câu chuyện', href: '#maison' },
+  { label: 'Bộ sưu tập', href: '#collection' },
+  { label: 'Chế tác', href: '#craft' },
+  { label: 'Tạp chí trang sức', href: '#reviews' },
 ]

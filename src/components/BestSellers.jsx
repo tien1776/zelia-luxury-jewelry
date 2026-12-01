@@ -17,9 +17,9 @@ export default function BestSellers() {
     <section className="border-t border-line/70 py-20 lg:py-28">
       <div className="container-luxe">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="display text-[clamp(2.2rem,4.2vw,3.4rem)] text-cream">Best Sellers</h2>
+          <h2 className="display text-[clamp(2.2rem,4.2vw,3.4rem)] text-cream">Được yêu thích nhất</h2>
           <a href="#collection" className="link-quiet border-b border-cream/20 pb-1">
-            View all
+            Xem tất cả
             <Icon name="arrowUpRight" size={14} />
           </a>
         </Reveal>
@@ -29,7 +29,7 @@ export default function BestSellers() {
             <figure className="relative overflow-hidden bg-ink-3">
               <img
                 src="/images/bestseller.jpg"
-                alt="A model in a veil, lit from the side, wearing layered gold jewelry"
+                alt="Người mẫu trong khăn voan, ánh sáng chiếu ngang, đeo trang sức vàng xếp lớp"
                 loading="lazy"
                 width="1400"
                 height="1750"
@@ -37,7 +37,7 @@ export default function BestSellers() {
               />
               <figcaption className="absolute bottom-5 left-5 flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] text-cream/70">
                 <span className="diamond" aria-hidden="true" />
-                Campaign — winter 2026
+                Chiến dịch — Đông 2026
               </figcaption>
             </figure>
           </Reveal>
@@ -45,7 +45,7 @@ export default function BestSellers() {
           <Reveal delay={100} className="flex flex-col justify-center lg:col-span-5 lg:pl-6">
             <p className="eyebrow flex items-center gap-3">
               <span className="diamond" aria-hidden="true" />
-              Piece {String(index + 1).padStart(2, '0')}
+              Mẫu {String(index + 1).padStart(2, '0')}
             </p>
 
             <h3 className="display mt-5 text-[clamp(2rem,3.4vw,2.9rem)] text-cream">{piece.name}</h3>
@@ -58,10 +58,10 @@ export default function BestSellers() {
             <div className="mt-7 flex flex-wrap items-center gap-5">
               <button type="button" onClick={() => add(piece.name)} className="btn btn-primary">
                 <Icon name="plus" size={14} />
-                Add to bag
+                Thêm vào giỏ
               </button>
               <a href="#collection" className="link-quiet">
-                Book a viewing
+                Đặt lịch xem
               </a>
             </div>
 
@@ -69,7 +69,7 @@ export default function BestSellers() {
               <button
                 type="button"
                 onClick={() => move(-1)}
-                aria-label="Previous best seller"
+                aria-label="Mẫu bán chạy trước"
                 className="grid h-10 w-10 place-items-center rounded-full border border-cream/25 text-cream transition-colors duration-300 hover:border-gold hover:text-gold-2"
               >
                 <Icon name="arrowLeft" size={15} />
@@ -77,7 +77,7 @@ export default function BestSellers() {
               <button
                 type="button"
                 onClick={() => move(1)}
-                aria-label="Next best seller"
+                aria-label="Mẫu bán chạy tiếp theo"
                 className="grid h-10 w-10 place-items-center rounded-full border border-cream/25 text-cream transition-colors duration-300 hover:border-gold hover:text-gold-2"
               >
                 <Icon name="arrowRight" size={15} />
@@ -90,7 +90,7 @@ export default function BestSellers() {
             <img
               key={piece.image}
               src={piece.image}
-              alt={`${piece.name} photographed on a dark surface`}
+              alt={`${piece.name} chụp trên nền tối`}
               loading="lazy"
               width="420"
               height="280"

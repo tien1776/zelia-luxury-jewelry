@@ -7,7 +7,7 @@ function Wordmark({ className = '' }) {
   return (
     <a
       href="#top"
-      aria-label="ZÉLIA — back to top"
+      aria-label="ZÉLIA — về đầu trang"
       className={`display text-[1.45rem] leading-none tracking-[0.38em] text-cream transition-colors duration-300 hover:text-gold-2 sm:text-[1.6rem] ${className}`}
       style={{ paddingLeft: '0.38em' }}
     >
@@ -59,13 +59,13 @@ export default function Header() {
       >
         <div className="container-luxe">
           <div className="grid h-20 grid-cols-[1fr_auto_1fr] items-center lg:h-24">
-            <nav aria-label="Primary" className="hidden lg:block">
-              <ul className="flex items-center gap-9">
+            <nav aria-label="Điều hướng chính" className="hidden lg:block">
+              <ul className="flex items-center gap-6 xl:gap-9">
                 {navLinks.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="text-[11px] uppercase tracking-[0.2em] text-cream/80 transition-colors duration-300 hover:text-gold-2"
+                      className="text-[11px] uppercase tracking-[0.16em] text-cream/80 transition-colors duration-300 hover:text-gold-2 xl:tracking-[0.2em]"
                     >
                       {link.label}
                     </a>
@@ -77,7 +77,7 @@ export default function Header() {
             <button
               type="button"
               className={`${iconButton} lg:hidden`}
-              aria-label="Open menu"
+              aria-label="Mở menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen(true)}
@@ -90,13 +90,17 @@ export default function Header() {
             </div>
 
             <div className="flex items-center justify-end gap-1 sm:gap-2">
-              <button type="button" className={`${iconButton} hidden sm:grid`} aria-label="Search">
+              <button type="button" className={`${iconButton} hidden sm:grid`} aria-label="Tìm kiếm">
                 <Icon name="search" size={18} />
               </button>
-              <button type="button" className={`${iconButton} hidden sm:grid`} aria-label="Your account">
+              <button type="button" className={`${iconButton} hidden sm:grid`} aria-label="Tài khoản của bạn">
                 <Icon name="user" size={18} />
               </button>
-              <button type="button" className={`${iconButton} relative`} aria-label={`Shopping bag, ${count} items`}>
+              <button
+                type="button"
+                className={`${iconButton} relative`}
+                aria-label={`Giỏ hàng, ${count} món`}
+              >
                 <Icon name="bag" size={19} />
                 {count > 0 && (
                   <span
@@ -125,7 +129,7 @@ export default function Header() {
           <button
             type="button"
             className={iconButton}
-            aria-label="Close menu"
+            aria-label="Đóng menu"
             onClick={() => setMenuOpen(false)}
             autoFocus
           >
@@ -133,7 +137,7 @@ export default function Header() {
           </button>
         </div>
 
-        <nav aria-label="Mobile" className="container-luxe mt-6">
+        <nav aria-label="Menu di động" className="container-luxe mt-6">
           <ul className="flex flex-col">
             {navLinks.map((link, index) => (
               <li key={link.href} className="border-b border-line/70">
@@ -153,9 +157,9 @@ export default function Header() {
         </nav>
 
         <div className="container-luxe mt-12 space-y-4">
-          <p className="eyebrow">The maison</p>
+          <p className="eyebrow">Nhà Zélia</p>
           <p className="max-w-xs text-sm leading-relaxed text-muted">
-            Hand-finished fine jewelry, made in one workshop in Antwerp since 1998.
+            Trang sức cao cấp hoàn thiện thủ công trong một xưởng duy nhất tại Antwerp, từ 1998.
           </p>
           <a href="mailto:hello@zeliajewelry.com" className="link-quiet">
             hello@zeliajewelry.com

@@ -7,10 +7,10 @@ export default function ProductCard({ item, variant = 'detail' }) {
 
   return (
     <article className="group">
-      <a href="#collection" className="block overflow-hidden bg-ink-3" aria-label={`View ${item.name}`}>
+      <a href="#collection" className="block overflow-hidden bg-ink-3" aria-label={`Xem ${item.name}`}>
         <img
           src={item.image}
-          alt={`${item.name} — ${item.description ?? 'fine jewelry by ZÉLIA'}`}
+          alt={`${item.name} — ${item.description ?? 'trang sức cao cấp của ZÉLIA'}`}
           loading="lazy"
           width="700"
           height="700"
@@ -28,7 +28,7 @@ export default function ProductCard({ item, variant = 'detail' }) {
           <p className="mt-2 text-[13px] leading-relaxed text-muted">{item.description}</p>
           <button type="button" onClick={() => add(item.name)} className="link-quiet mt-4">
             <Icon name="plus" size={13} />
-            Add to bag
+            Thêm vào giỏ
           </button>
         </>
       )}

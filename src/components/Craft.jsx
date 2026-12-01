@@ -11,7 +11,7 @@ export default function Craft() {
             <div className="overflow-hidden bg-ink-3">
               <img
                 src="/images/atelier.jpg"
-                alt="A jeweller setting a stone into a gold ring at a worn wooden bench"
+                alt="Nghệ nhân đang nạm đá vào một chiếc nhẫn vàng trên bàn nguội đã sờn"
                 loading="lazy"
                 width="1400"
                 height="1750"
@@ -20,19 +20,19 @@ export default function Craft() {
             </div>
             <figcaption className="mt-4 flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] text-muted">
               <span className="diamond" aria-hidden="true" />
-              The bench, Antwerp — 07:40
+              Bàn nguội, Antwerp — 07:40
             </figcaption>
           </figure>
         </Reveal>
 
         <Reveal delay={100} className="flex flex-col justify-center lg:col-span-5 lg:col-start-8">
-          <p className="eyebrow">(The atelier)</p>
+          <p className="eyebrow">(Xưởng chế tác)</p>
           <h2 className="display mt-5 text-[clamp(2.2rem,4.2vw,3.4rem)] text-cream">
-            Made by hand, in one room.
+            Làm bằng tay, trong một căn phòng.
           </h2>
           <p className="mt-6 max-w-md text-[15px] leading-relaxed text-cream/70">
-            Six people, one bench each, no production line. A ring passes through the same four
-            hands from cast to final polish, which is why no two pieces leave identical.
+            Sáu người, sáu bàn nguội, không dây chuyền sản xuất. Một chiếc nhẫn đi qua đúng bốn đôi
+            tay từ lúc đúc đến lần đánh bóng cuối — nên không có hai món nào giống hệt nhau.
           </p>
 
           <dl className="mt-10 divide-y divide-line/80 border-y border-line/80">
@@ -50,7 +50,7 @@ export default function Craft() {
           </dl>
 
           <a href="#collection" className="link-quiet mt-8">
-            Read the craft notes
+            Đọc ghi chép chế tác
             <Icon name="arrowRight" size={14} />
           </a>
         </Reveal>

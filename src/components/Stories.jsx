@@ -15,9 +15,9 @@ export default function Stories() {
     <section id="reviews" className="border-t border-line/70 py-20 lg:py-28">
       <div className="container-luxe">
         <Reveal className="text-center">
-          <p className="eyebrow">(Reviews)</p>
+          <p className="eyebrow">(Đánh giá)</p>
           <h2 className="display mt-5 text-[clamp(2.2rem,4.2vw,3.4rem)] text-cream">
-            Stories of Elegance
+            Câu chuyện thanh lịch
           </h2>
         </Reveal>
 
@@ -25,7 +25,7 @@ export default function Stories() {
           <Reveal className="lg:col-span-4">
             <img
               src="/images/testimonial.jpg"
-              alt="A collector photographed in profile, wearing a layered diamond necklace"
+              alt="Khách hàng chụp nghiêng, đeo dây chuyền kim cương xếp lớp"
               loading="lazy"
               width="700"
               height="933"
@@ -75,7 +75,7 @@ export default function Stories() {
               <button
                 type="button"
                 onClick={() => move(-1)}
-                aria-label="Previous review"
+                aria-label="Đánh giá trước"
                 className="grid h-10 w-10 place-items-center rounded-full border border-cream/25 text-cream transition-colors duration-300 hover:border-gold hover:text-gold-2"
               >
                 <Icon name="arrowLeft" size={15} />
@@ -83,7 +83,7 @@ export default function Stories() {
               <button
                 type="button"
                 onClick={() => move(1)}
-                aria-label="Next review"
+                aria-label="Đánh giá tiếp theo"
                 className="grid h-10 w-10 place-items-center rounded-full border border-cream/25 text-cream transition-colors duration-300 hover:border-gold hover:text-gold-2"
               >
                 <Icon name="arrowRight" size={15} />
@@ -94,14 +94,14 @@ export default function Stories() {
             </div>
 
             <p className="mt-8 max-w-sm border-t border-line/80 pt-5 text-[12px] leading-relaxed text-muted">
-              Complimentary shipping on orders over $300. Timeless elegance is one click away.
+              Miễn phí vận chuyển cho đơn từ $300. Vẻ đẹp vượt thời gian chỉ cách bạn một cú nhấp.
             </p>
           </Reveal>
 
           <Reveal delay={160} className="hidden lg:col-span-3 lg:block">
             <img
               src="/images/earring-detail.jpg"
-              alt="Macro detail of a gold and diamond drop earring"
+              alt="Cận cảnh bông tai vàng đính kim cương"
               loading="lazy"
               width="520"
               height="693"

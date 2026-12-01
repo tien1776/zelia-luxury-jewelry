@@ -32,8 +32,10 @@ npm run preview
 | `muted` | `#9a9083` | secondary text |
 | `line` | `#26221c` | dividers |
 
-Type: **Bodoni Moda** (display), **Cormorant Garamond** italic (accents),
-**Jost** (interface).
+Type: **Playfair Display** (display), **Cormorant Garamond** italic (accents),
+**Be Vietnam Pro** (interface). All three ship a Google Fonts `vietnamese`
+subset, so diacritics never fall back to a system font. (Bodoni Moda and Jost
+were the first choices but have no Vietnamese subset.)
 
 ## Structure
 
@@ -68,7 +70,7 @@ src/
 - Images are local Pexels photos (free license), picked for dark backgrounds
   and warm gold tones. Replace the files in `public/images/` with brand
   photography using the same filenames.
-- Copy is English to match the original concept; the layout is ready for i18n.
+- Copy is Vietnamese (`lang="vi"`), written for the original concept's tone.
 - Motion respects `prefers-reduced-motion`.
 - Bag / newsletter / carousels are client-side only; wire them to a real
   commerce backend before launch.

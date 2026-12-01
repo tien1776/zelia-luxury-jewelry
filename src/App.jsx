@@ -38,7 +38,7 @@ export default function App() {
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-cream focus:px-4 focus:py-2 focus:text-[12px] focus:uppercase focus:tracking-[0.2em] focus:text-ink"
       >
-        Skip to content
+        Chuyển đến nội dung
       </a>
 
       <Header />

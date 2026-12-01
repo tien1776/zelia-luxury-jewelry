@@ -6,20 +6,20 @@ import Icon from './Icon'
 
 const signatureSlides = [
   {
-    name: 'The Grace Ring',
-    price: '$2,480',
+    name: 'Nhẫn Grace',
+    price: '$2.480',
     description:
-      'A hand-carved band set with a single old-cut diamond, chosen stone by stone for the way it holds light.',
+      'Nhẫn vàng 18k chạm khắc thủ công, đính một viên kim cương cổ — tuyển từng viên theo cách nó giữ ánh sáng.',
     image: '/images/collection-rings.jpg',
-    alt: 'Three sculptural 18k gold rings arranged on raw charcoal stone',
+    alt: 'Ba chiếc nhẫn vàng 18k tạo khối, đặt trên phiến đá than xù xì',
   },
   {
-    name: 'Nocturne Necklace',
-    price: '$1,960',
+    name: 'Dây chuyền Nocturne',
+    price: '$1.960',
     description:
-      'A soft rope of gold links, finished with a baroque pearl that sits just below the collarbone.',
+      'Chuỗi mắt vàng mềm mại, kết thúc bằng một viên ngọc trai baroque nằm ngay dưới xương quai xanh.',
     image: '/images/collection-necklaces.jpg',
-    alt: 'A gold chain necklace with a pendant resting on dark fabric',
+    alt: 'Dây chuyền vàng có mặt đá nằm trên nền vải tối',
   },
 ]
 
@@ -38,12 +38,14 @@ export default function Collection() {
           <div>
             <p className="eyebrow flex items-center gap-3">
               <span className="diamond" aria-hidden="true" />
-              Our collection
+              Bộ sưu tập
             </p>
-            <h2 className="display mt-5 text-[clamp(2.4rem,4.6vw,3.8rem)] text-cream">Our Collection</h2>
+            <h2 className="display mt-5 text-[clamp(2.4rem,4.6vw,3.8rem)] text-cream">
+              Tuyển chọn của Zélia
+            </h2>
           </div>
           <a href="#collection" className="link-quiet border-b border-cream/20 pb-1">
-            View all
+            Xem tất cả
             <Icon name="arrowUpRight" size={14} />
           </a>
         </Reveal>
@@ -66,7 +68,7 @@ export default function Collection() {
               <button
                 type="button"
                 onClick={() => move(-1)}
-                aria-label="Previous signature piece"
+                aria-label="Món chủ đạo trước"
                 className="absolute left-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-cream/25 bg-ink/60 text-cream backdrop-blur-sm transition-colors duration-300 hover:border-gold hover:text-gold-2"
               >
                 <Icon name="arrowLeft" size={16} />
@@ -74,7 +76,7 @@ export default function Collection() {
               <button
                 type="button"
                 onClick={() => move(1)}
-                aria-label="Next signature piece"
+                aria-label="Món chủ đạo tiếp theo"
                 className="absolute right-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-cream/25 bg-ink/60 text-cream backdrop-blur-sm transition-colors duration-300 hover:border-gold hover:text-gold-2"
               >
                 <Icon name="arrowRight" size={16} />

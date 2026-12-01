@@ -7,7 +7,7 @@ export default function Hero() {
       <div className="absolute inset-0">
         <img
           src="/images/hero.jpg"
-          alt="A hand wearing three hand-finished 18k gold rings, lit against a dark background"
+          alt="Bàn tay đeo ba chiếc nhẫn vàng 18k hoàn thiện thủ công, nổi bật trên nền tối"
           className="h-full w-full object-cover object-[64%_center]"
           fetchPriority="high"
           width="1400"
@@ -20,27 +20,29 @@ export default function Hero() {
       <div className="container-luxe relative z-10 flex flex-1 flex-col justify-center pb-10 pt-32 lg:pt-40">
         <div className="grid items-end gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="eyebrow text-cream/60">Fine jewelry — Antwerp, since 1998</p>
+            <p className="eyebrow text-cream/60">Trang sức cao cấp · Antwerp</p>
             <h1 className="mt-6">
-              <span className="display block text-[clamp(3.6rem,9vw,7.6rem)] text-cream">Elegant</span>
-              <span className="accent mt-2 block text-[clamp(3.2rem,7.4vw,6.2rem)] leading-[0.9] text-gold-2">
-                Adornments
+              <span className="display block text-[clamp(3.6rem,9vw,7.6rem)] text-cream">
+                Thanh lịch
+              </span>
+              <span className="accent mt-2 block text-[clamp(3.2rem,7.4vw,6.2rem)] leading-[0.95] text-gold-2">
+                kiêu sa
               </span>
             </h1>
           </div>
 
           <div className="lg:col-span-4 lg:col-start-9 lg:pb-4">
             <p className="max-w-sm text-[15px] leading-relaxed text-cream/75">
-              Pure craftsmanship and carefully selected materials, for a kind of elegance that
-              outlasts the season.
+              Chế tác thủ công tỉ mỉ, chất liệu tuyển chọn — cho một vẻ thanh lịch bền lâu cùng
+              năm tháng.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="#collection" className="btn btn-primary">
-                Shop now
+                Mua ngay
                 <Icon name="arrowRight" size={15} />
               </a>
               <a href="#maison" className="btn btn-ghost">
-                View details
+                Xem chi tiết
               </a>
             </div>
           </div>

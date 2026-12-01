@@ -9,7 +9,7 @@ export function CartProvider({ children }) {
 
   const add = useCallback((name) => {
     setItems((current) => [...current, name])
-    setToast(`${name} added to your bag`)
+    setToast(`${name} đã được thêm vào giỏ`)
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setToast(''), 3200)
   }, [])
