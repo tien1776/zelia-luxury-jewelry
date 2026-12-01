@@ -22,6 +22,9 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     scrollbar-color: #3a332a #050403;
+    /* Reserves the scrollbar track so opening the cart or menu never shifts
+       the fixed header sideways. */
+    scrollbar-gutter: stable;
   }
 
   body {

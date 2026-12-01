@@ -8,6 +8,7 @@ import Craft from './components/Craft'
 import Stories from './components/Stories'
 import Newsletter from './components/Newsletter'
 import Footer from './components/Footer'
+import CartDrawer from './components/CartDrawer'
 import Icon from './components/Icon'
 
 function Toast() {
@@ -31,30 +32,44 @@ function Toast() {
   )
 }
 
+function Shell() {
+  const { open } = useCart()
+
+  return (
+    <>
+      <div inert={open ? true : undefined}>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-cream focus:px-4 focus:py-2 focus:text-[12px] focus:uppercase focus:tracking-[0.2em] focus:text-ink"
+        >
+          Chuyển đến nội dung
+        </a>
+
+        <Header />
+
+        <main id="main">
+          <Hero />
+          <Statement />
+          <Collection />
+          <BestSellers />
+          <Craft />
+          <Stories />
+          <Newsletter />
+        </main>
+
+        <Footer />
+      </div>
+
+      <CartDrawer />
+      <Toast />
+    </>
+  )
+}
+
 export default function App() {
   return (
     <CartProvider>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-cream focus:px-4 focus:py-2 focus:text-[12px] focus:uppercase focus:tracking-[0.2em] focus:text-ink"
-      >
-        Chuyển đến nội dung
-      </a>
-
-      <Header />
-
-      <main id="main">
-        <Hero />
-        <Statement />
-        <Collection />
-        <BestSellers />
-        <Craft />
-        <Stories />
-        <Newsletter />
-      </main>
-
-      <Footer />
-      <Toast />
+      <Shell />
     </CartProvider>
   )
 }

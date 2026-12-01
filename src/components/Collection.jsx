@@ -1,21 +1,24 @@
 import { useState } from 'react'
-import { collectionPieces, collectionShelf } from '../lib/data'
+import { collectionPieces, collectionShelf, money } from '../lib/data'
+import { useCart } from '../lib/cart'
 import ProductCard from './ProductCard'
 import Reveal from './Reveal'
 import Icon from './Icon'
 
 const signatureSlides = [
   {
+    id: 'grace-ring',
     name: 'Nhẫn Grace',
-    price: '$2.480',
+    price: 2480,
     description:
       'Nhẫn vàng 18k chạm khắc thủ công, đính một viên kim cương cổ — tuyển từng viên theo cách nó giữ ánh sáng.',
     image: '/images/collection-rings.jpg',
     alt: 'Ba chiếc nhẫn vàng 18k tạo khối, đặt trên phiến đá than xù xì',
   },
   {
-    name: 'Dây chuyền Nocturne',
-    price: '$1.960',
+    id: 'baroque-necklace',
+    name: 'Dây chuyền Baroque',
+    price: 1960,
     description:
       'Chuỗi mắt vàng mềm mại, kết thúc bằng một viên ngọc trai baroque nằm ngay dưới xương quai xanh.',
     image: '/images/collection-necklaces.jpg',
@@ -25,6 +28,7 @@ const signatureSlides = [
 
 export default function Collection() {
   const [index, setIndex] = useState(0)
+  const { add } = useCart()
   const active = signatureSlides[index]
 
   const move = (delta) => {
@@ -89,8 +93,14 @@ export default function Collection() {
                 <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-muted">
                   {active.description}
                 </p>
+                <button type="button" onClick={() => add(active)} className="link-quiet mt-4">
+                  <Icon name="plus" size={13} />
+                  Thêm vào giỏ
+                </button>
               </div>
-              <span className="shrink-0 text-[13px] tabular-nums text-cream/90">{active.price}</span>
+              <span className="shrink-0 text-[13px] tabular-nums text-cream/90">
+                {money(active.price)}
+              </span>
             </div>
 
             <div className="mt-6 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-muted tabular-nums">

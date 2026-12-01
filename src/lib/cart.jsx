@@ -2,23 +2,129 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 
 const CartContext = createContext(null)
 
+const STORAGE_KEY = 'zelia.cart.v1'
+const MAX_QTY = 9
+
+function readStoredItems() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    if (!raw) return []
+
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return []
+
+    return parsed
+      .filter(
+        (item) =>
+          item &&
+          typeof item.id === 'string' &&
+          typeof item.name === 'string' &&
+          typeof item.price === 'number' &&
+          typeof item.image === 'string' &&
+          Number.isFinite(item.qty) &&
+          item.qty > 0,
+      )
+      .map((item) => ({ ...item, qty: Math.min(MAX_QTY, Math.round(item.qty)) }))
+  } catch {
+    return []
+  }
+}
+
+const clampQty = (qty) => Math.min(MAX_QTY, Math.max(1, Math.round(qty)))
+
 export function CartProvider({ children }) {
-  const [items, setItems] = useState([])
+  const [items, setItems] = useState(readStoredItems)
+  const [open, setOpen] = useState(false)
   const [toast, setToast] = useState('')
   const timer = useRef(null)
+  const returnFocusRef = useRef(null)
 
-  const add = useCallback((name) => {
-    setItems((current) => [...current, name])
-    setToast(`${name} đã được thêm vào giỏ`)
+  const announce = useCallback((message) => {
+    setToast(message)
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setToast(''), 3200)
   }, [])
 
+  const add = useCallback(
+    (product) => {
+      if (!product?.id || typeof product.price !== 'number') return
+
+      setItems((current) => {
+        const existing = current.find((item) => item.id === product.id)
+        if (existing) {
+          return current.map((item) =>
+            item.id === product.id ? { ...item, qty: clampQty(item.qty + 1) } : item,
+          )
+        }
+        return [
+          ...current,
+          {
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            qty: 1,
+          },
+        ]
+      })
+
+      announce(`${product.name} đã được thêm vào giỏ`)
+    },
+    [announce],
+  )
+
+  const remove = useCallback((id) => {
+    setItems((current) => current.filter((item) => item.id !== id))
+  }, [])
+
+  const setQty = useCallback((id, qty) => {
+    setItems((current) =>
+      current.map((item) => (item.id === id ? { ...item, qty: clampQty(qty) } : item)),
+    )
+  }, [])
+
+  // The trigger is captured before the drawer opens: once the page behind is
+  // inert the browser has already dropped focus, so we cannot read it later.
+  const openCart = useCallback((trigger) => {
+    returnFocusRef.current =
+      trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null)
+    setOpen(true)
+  }, [])
+  const closeCart = useCallback(() => setOpen(false), [])
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+    } catch {
+      // Storage can be unavailable (private mode, quota); the bag still works
+      // for this session.
+    }
+  }, [items])
+
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
+  const count = useMemo(() => items.reduce((total, item) => total + item.qty, 0), [items])
+  const subtotal = useMemo(
+    () => items.reduce((total, item) => total + item.price * item.qty, 0),
+    [items],
+  )
+
   const value = useMemo(
-    () => ({ count: items.length, items, add, toast, clearToast: () => setToast('') }),
-    [items, add, toast],
+    () => ({
+      items,
+      count,
+      subtotal,
+      add,
+      remove,
+      setQty,
+      open,
+      openCart,
+      closeCart,
+      returnFocusRef,
+      toast,
+      announce,
+    }),
+    [items, count, subtotal, add, remove, setQty, open, openCart, closeCart, toast, announce],
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

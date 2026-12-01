@@ -1,3 +1,7 @@
+// Prices are plain numbers so the cart can do arithmetic; everything the
+// customer reads goes through money() for the Vietnamese thousands dot.
+export const money = (value) => `$${value.toLocaleString('vi-VN')}`
+
 export const navLinks = [
   { label: 'Trang chủ', href: '#top' },
   { label: 'Về Zélia', href: '#maison' },
@@ -15,7 +19,7 @@ export const heroLabels = [
 export const collectionFeature = {
   id: 'grace-ring',
   name: 'Nhẫn Grace',
-  price: '$2.480',
+  price: 2480,
   material: 'Vàng 18k · kim cương cổ',
   description:
     'Nhẫn vàng 18k chạm khắc thủ công, đính một viên kim cương cổ — tuyển từng viên theo cách nó giữ ánh sáng.',
@@ -26,7 +30,7 @@ export const collectionPieces = [
   {
     id: 'aura-drops',
     name: 'Bông tai Aura',
-    price: '$489',
+    price: 489,
     description:
       'Bông tai nhẹ như hơi thở, bắt sáng và ôm trọn đường cổ mà không cần phô trương.',
     image: '/images/collection-earrings.jpg',
@@ -34,7 +38,7 @@ export const collectionPieces = [
   {
     id: 'fluidity-ring',
     name: 'Nhẫn Fluidity',
-    price: '$589',
+    price: 589,
     description:
       'Dáng vẻ hữu cơ đúc từ một lần rót vàng nóng chảy, rồi hoàn thiện bằng tay trên bàn nguội.',
     image: '/images/product-ring.jpg',
@@ -45,43 +49,43 @@ export const collectionShelf = [
   {
     id: 'lumen-bracelet',
     name: 'Lắc tay Lumen',
-    price: '$1.240',
+    price: 1240,
     image: '/images/secondary-bracelet.jpg',
   },
   {
     id: 'nocturne-necklace',
     name: 'Dây chuyền Nocturne',
-    price: '$960',
+    price: 960,
     image: '/images/secondary-necklace.jpg',
   },
   {
     id: 'sculpt-cuff',
     name: 'Vòng tay Sculpt',
-    price: '$1.780',
+    price: 1780,
     image: '/images/secondary-bangles.jpg',
   },
   {
     id: 'solstice-drops',
     name: 'Bông tai Solstice',
-    price: '$640',
+    price: 640,
     image: '/images/earring-detail.jpg',
   },
 ]
 
 export const bestSellers = [
   {
-    id: 'signet',
+    id: 'grace-ring',
     name: 'Nhẫn Grace',
-    price: '$2.480',
+    price: 2480,
     material: 'Vàng 18k tái chế · 0,42ct',
     description:
       'Mẫu được hỏi nhiều nhất của Zélia. Bản nhẫn vàng bản lớn, đính đá thủ công và hoàn thiện mặt trong nhám mờ để đeo nhẹ như không.',
     image: '/images/bestseller-product.jpg',
   },
   {
-    id: 'lumen',
+    id: 'lumen-bracelet',
     name: 'Lắc tay Lumen',
-    price: '$1.240',
+    price: 1240,
     material: 'Vàng 18k · 0,18ct',
     description:
       'Chuỗi mắt vàng nối tay, đính ba viên đá lớn dần. Làm để đeo mỗi ngày và không cần tháo ra.',

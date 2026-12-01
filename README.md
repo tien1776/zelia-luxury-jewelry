@@ -48,10 +48,11 @@ src/
   App.jsx            # page composition, skip link, bag toast
   index.css          # theme tokens, base + component classes
   lib/
-    cart.jsx         # bag count + toast context
-    data.js          # all page copy and product data
+    cart.jsx         # bag state, quantities, localStorage, drawer open/close
+    data.js          # page copy, products, money()
   components/
-    Header.jsx       # fixed header, mobile drawer, bag count
+    Header.jsx       # fixed header, mobile drawer, bag trigger
+    CartDrawer.jsx   # slide-in bag: quantities, remove, subtotal
     Hero.jsx
     Statement.jsx
     Collection.jsx   # oval feature carousel + product grid
@@ -71,6 +72,11 @@ src/
   and warm gold tones. Replace the files in `public/images/` with brand
   photography using the same filenames.
 - Copy is Vietnamese (`lang="vi"`), written for the original concept's tone.
+- Prices are numbers in `data.js` and rendered through `money()`, so the cart
+  can total them and the Vietnamese thousands dot stays consistent.
+- The bag persists in `localStorage` (`zelia.cart.v1`) and opens as a right-hand
+  dialog with a focus trap, `Escape` to close, and focus returned to the
+  trigger. Checkout is a demo button until a payment provider is connected.
 - Motion respects `prefers-reduced-motion`.
 - Bag / newsletter / carousels are client-side only; wire them to a real
   commerce backend before launch.

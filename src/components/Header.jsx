@@ -19,7 +19,7 @@ function Wordmark({ className = '' }) {
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const { count } = useCart()
+  const { count, open, openCart } = useCart()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -98,8 +98,11 @@ export default function Header() {
               </button>
               <button
                 type="button"
+                onClick={(event) => openCart(event.currentTarget)}
                 className={`${iconButton} relative`}
                 aria-label={`Giỏ hàng, ${count} món`}
+                aria-expanded={open}
+                aria-controls="cart-drawer"
               >
                 <Icon name="bag" size={19} />
                 {count > 0 && (

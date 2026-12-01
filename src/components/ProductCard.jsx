@@ -1,3 +1,4 @@
+import { money } from '../lib/data'
 import { useCart } from '../lib/cart'
 import Icon from './Icon'
 
@@ -20,13 +21,13 @@ export default function ProductCard({ item, variant = 'detail' }) {
 
       <div className="mt-5 flex items-baseline justify-between gap-4">
         <h3 className="display text-[1.35rem] leading-tight text-cream">{item.name}</h3>
-        <span className="shrink-0 text-[13px] tabular-nums text-cream/90">{item.price}</span>
+        <span className="shrink-0 text-[13px] tabular-nums text-cream/90">{money(item.price)}</span>
       </div>
 
       {detailed && (
         <>
           <p className="mt-2 text-[13px] leading-relaxed text-muted">{item.description}</p>
-          <button type="button" onClick={() => add(item.name)} className="link-quiet mt-4">
+          <button type="button" onClick={() => add(item)} className="link-quiet mt-4">
             <Icon name="plus" size={13} />
             Thêm vào giỏ
           </button>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { bestSellers } from '../lib/data'
+import { bestSellers, money } from '../lib/data'
 import { useCart } from '../lib/cart'
 import Reveal from './Reveal'
 import Icon from './Icon'
@@ -53,10 +53,10 @@ export default function BestSellers() {
 
             <p className="mt-6 max-w-md text-[15px] leading-relaxed text-cream/70">{piece.description}</p>
 
-            <p className="mt-8 text-[1.6rem] tabular-nums text-cream">{piece.price}</p>
+            <p className="mt-8 text-[1.6rem] tabular-nums text-cream">{money(piece.price)}</p>
 
             <div className="mt-7 flex flex-wrap items-center gap-5">
-              <button type="button" onClick={() => add(piece.name)} className="btn btn-primary">
+              <button type="button" onClick={() => add(piece)} className="btn btn-primary">
                 <Icon name="plus" size={14} />
                 Thêm vào giỏ
               </button>
