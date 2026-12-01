@@ -1,0 +1,74 @@
+# ZÉLIA — Luxury Jewelry Landing Page
+
+A single-page fine jewelry storefront, built from the Dribbble concept
+[“Luxury Jewelry E-commerce Website Design”](https://dribbble.com/shots/27933103-Luxury-Jewelry-E-commerce-Website-Design)
+by Topnotch Studio.
+
+## Stack
+
+- Vite 8 + React 19
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- No UI kit, no animation library
+
+## Run
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build into dist/
+npm run preview
+```
+
+## Design tokens
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `ink` | `#050403` | page background |
+| `ink-2` | `#0a0807` | banded sections |
+| `ink-3` | `#12100d` | image wells |
+| `gold` | `#b8955b` | hairline accents, markers |
+| `gold-2` | `#d8b878` | hover, italic accents |
+| `cream` | `#e6e3dc` | primary text |
+| `muted` | `#9a9083` | secondary text |
+| `line` | `#26221c` | dividers |
+
+Type: **Bodoni Moda** (display), **Cormorant Garamond** italic (accents),
+**Jost** (interface).
+
+## Structure
+
+```
+index.html
+public/
+  favicon.svg
+  images/            # 19 local photos, resized to 1400px
+src/
+  App.jsx            # page composition, skip link, bag toast
+  index.css          # theme tokens, base + component classes
+  lib/
+    cart.jsx         # bag count + toast context
+    data.js          # all page copy and product data
+  components/
+    Header.jsx       # fixed header, mobile drawer, bag count
+    Hero.jsx
+    Statement.jsx
+    Collection.jsx   # oval feature carousel + product grid
+    BestSellers.jsx
+    Craft.jsx
+    Stories.jsx      # review carousel
+    Newsletter.jsx   # validated subscribe form
+    Footer.jsx
+    ProductCard.jsx
+    Reveal.jsx       # IntersectionObserver fade/rise
+    Icon.jsx         # one 24px icon set, 1.4 stroke
+```
+
+## Notes
+
+- Images are local Pexels photos (free license), picked for dark backgrounds
+  and warm gold tones. Replace the files in `public/images/` with brand
+  photography using the same filenames.
+- Copy is English to match the original concept; the layout is ready for i18n.
+- Motion respects `prefers-reduced-motion`.
+- Bag / newsletter / carousels are client-side only; wire them to a real
+  commerce backend before launch.
