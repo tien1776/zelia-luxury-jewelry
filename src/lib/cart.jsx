@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { shippingOf, taxOf } from './data'
 
 const CartContext = createContext(null)
 
@@ -108,12 +109,18 @@ export function CartProvider({ children }) {
     () => items.reduce((total, item) => total + item.price * item.qty, 0),
     [items],
   )
+  const tax = useMemo(() => taxOf(subtotal), [subtotal])
+  const shipping = useMemo(() => shippingOf(subtotal), [subtotal])
+  const total = subtotal + tax + shipping
 
   const value = useMemo(
     () => ({
       items,
       count,
       subtotal,
+      tax,
+      shipping,
+      total,
       add,
       remove,
       setQty,
@@ -124,7 +131,22 @@ export function CartProvider({ children }) {
       toast,
       announce,
     }),
-    [items, count, subtotal, add, remove, setQty, open, openCart, closeCart, toast, announce],
+    [
+      items,
+      count,
+      subtotal,
+      tax,
+      shipping,
+      total,
+      add,
+      remove,
+      setQty,
+      open,
+      openCart,
+      closeCart,
+      toast,
+      announce,
+    ],
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

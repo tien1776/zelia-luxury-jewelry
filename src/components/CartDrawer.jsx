@@ -1,12 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
-import { money } from '../lib/data'
+import { FREE_SHIPPING, TAX_RATE, money } from '../lib/data'
 import { useCart } from '../lib/cart'
 import Icon from './Icon'
 
-const FREE_SHIPPING = 300
-
 export default function CartDrawer() {
-  const { items, count, subtotal, open, closeCart, setQty, remove, returnFocusRef } = useCart()
+  const {
+    items,
+    count,
+    subtotal,
+    tax,
+    shipping,
+    total,
+    open,
+    closeCart,
+    setQty,
+    remove,
+    returnFocusRef,
+  } = useCart()
   const panelRef = useRef(null)
   const closeRef = useRef(null)
   const [notice, setNotice] = useState('')
@@ -181,23 +191,42 @@ export default function CartDrawer() {
 
         {items.length > 0 && (
           <div className="border-t border-line px-6 py-6">
-            <div className="flex items-baseline justify-between gap-4">
-              <span className="text-[13px] text-muted">Tạm tính</span>
-              <span className="text-[1.15rem] tabular-nums text-cream">{money(subtotal)}</span>
-            </div>
+            <dl className="space-y-2 text-[13px]">
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-muted">Tạm tính</dt>
+                <dd className="tabular-nums text-cream/90">{money(subtotal)}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-muted">VAT ước tính ({Math.round(TAX_RATE * 100)}%)</dt>
+                <dd className="tabular-nums text-cream/90">{money(tax)}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-muted">Vận chuyển</dt>
+                <dd
+                  className={`tabular-nums ${shipping === 0 ? 'text-gold-2' : 'text-cream/90'}`}
+                >
+                  {shipping === 0 ? 'Miễn phí' : money(shipping)}
+                </dd>
+              </div>
+            </dl>
 
-            <p className="mt-2 text-[11px] leading-relaxed text-muted">
+            <p className="mt-3 text-[11px] leading-relaxed text-muted">
               {remaining > 0
-                ? `Thêm ${money(remaining)} để được miễn phí vận chuyển.`
-                : 'Đơn của bạn được miễn phí vận chuyển.'}
+                ? `Thêm ${money(remaining)} để được miễn phí vận chuyển (đơn từ ${money(FREE_SHIPPING)}).`
+                : `Miễn phí vận chuyển cho đơn từ ${money(FREE_SHIPPING)}.`}
             </p>
+
+            <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-line/80 pt-4">
+              <span className="text-[13px] text-cream">Tổng thanh toán</span>
+              <span className="text-[1.2rem] tabular-nums text-cream">{money(total)}</span>
+            </div>
 
             <button
               type="button"
-              onClick={() => setNotice('Bản demo — chưa kết nối cổng thanh toán.')}
+              onClick={() => setNotice(`Bản demo — tổng ước tính ${money(total)} (đã gồm VAT).`)}
               className="btn btn-primary mt-5 w-full"
             >
-              Thanh toán
+              Thanh toán {money(total)}
               <Icon name="arrowRight" size={14} />
             </button>
 

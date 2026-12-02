@@ -2,6 +2,14 @@
 // customer reads goes through money() for the Vietnamese thousands dot.
 export const money = (value) => `$${value.toLocaleString('vi-VN')}`
 
+// Checkout estimates for the Antwerp maison. Jewellery is standard-rated in
+// Belgium (21%); this is a demo figure, so keep the rate in one place.
+export const TAX_RATE = 0.21
+export const FREE_SHIPPING = 300
+export const SHIPPING_FEE = 15
+export const taxOf = (amount) => Math.round(amount * TAX_RATE)
+export const shippingOf = (amount) => (amount >= FREE_SHIPPING ? 0 : SHIPPING_FEE)
+
 export const navLinks = [
   { label: 'Trang chủ', href: '#top' },
   { label: 'Về Zélia', href: '#maison' },

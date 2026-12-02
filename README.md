@@ -74,6 +74,9 @@ src/
 - Copy is Vietnamese (`lang="vi"`), written for the original concept's tone.
 - Prices are numbers in `data.js` and rendered through `money()`, so the cart
   can total them and the Vietnamese thousands dot stays consistent.
+- Checkout shows an estimated Belgium VAT (`TAX_RATE`, default 21%) and flat
+  shipping (`SHIPPING_FEE`, waived at `FREE_SHIPPING`). The total is
+  `subtotal + VAT + shipping`.
 - The bag persists in `localStorage` (`zelia.cart.v1`) and opens as a right-hand
   dialog with a focus trap, `Escape` to close, and focus returned to the
   trigger. Checkout is a demo button until a payment provider is connected.
