@@ -4,11 +4,13 @@ import AdminLogin from './AdminLogin'
 import AdminLayout from './AdminLayout'
 import AdminDashboard from './AdminDashboard'
 import AdminProducts from './AdminProducts'
+import AdminCategories from './AdminCategories'
 import AdminOrders from './AdminOrders'
 
 const sections = {
   dashboard: { title: 'Tổng quan', Page: AdminDashboard },
   products: { title: 'Sản phẩm', Page: AdminProducts },
+  categories: { title: 'Danh mục', Page: AdminCategories },
   orders: { title: 'Đơn hàng', Page: AdminOrders },
 }
 

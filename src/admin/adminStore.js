@@ -1,9 +1,10 @@
-import { baseCatalog } from '../lib/data'
+import { baseCatalog, baseCategories } from '../lib/data'
 
 // Demo-only client storage. No real auth, no server: everything lives in this
 // browser's localStorage / sessionStorage.
 const SESSION_KEY = 'zelia.admin.session'
 const PRODUCTS_KEY = 'zelia.admin.products.v1'
+const CATEGORIES_KEY = 'zelia.admin.categories.v1'
 const ORDERS_KEY = 'zelia.admin.orders.v1'
 const SUBSCRIBERS_KEY = 'zelia.admin.subscribers.v1'
 
@@ -76,6 +77,19 @@ export function resetProducts() {
   remove(PRODUCTS_KEY)
 }
 
+export function getCategories() {
+  const stored = read(CATEGORIES_KEY, null)
+  return Array.isArray(stored) ? clone(stored) : clone(baseCategories)
+}
+
+export function saveCategories(categories) {
+  write(CATEGORIES_KEY, categories)
+}
+
+export function resetCategories() {
+  remove(CATEGORIES_KEY)
+}
+
 export function getSlotProducts(slot) {
   return getProducts().filter(
     (product) => product.visible !== false && Array.isArray(product.slots) && product.slots.includes(slot),
@@ -119,6 +133,7 @@ export function addSubscriber(email) {
 
 export function resetDemoData() {
   remove(PRODUCTS_KEY)
+  remove(CATEGORIES_KEY)
   remove(ORDERS_KEY)
   remove(SUBSCRIBERS_KEY)
 }

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { money } from '../lib/data'
-import { getOrders, getProducts, getSubscribers } from './adminStore'
+import { getCategories, getOrders, getProducts, getSubscribers } from './adminStore'
 
 const formatDate = (iso) =>
   new Date(iso).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })
@@ -17,15 +17,17 @@ function Stat({ label, value, hint }) {
 
 export default function AdminDashboard({ onNavigate }) {
   const products = useMemo(() => getProducts(), [])
+  const categories = useMemo(() => getCategories(), [])
   const orders = useMemo(() => getOrders(), [])
   const subscribers = useMemo(() => getSubscribers(), [])
 
   const stats = useMemo(() => {
     const stock = products.reduce((total, product) => total + (Number(product.stock) || 0), 0)
     const visible = products.filter((product) => product.visible !== false).length
+    const categoriesVisible = categories.filter((category) => category.visible !== false).length
     const revenue = orders.reduce((total, order) => total + (Number(order.total) || 0), 0)
-    return { stock, visible, revenue }
-  }, [products, orders])
+    return { stock, visible, categoriesVisible, revenue }
+  }, [products, categories, orders])
 
   const lowStock = useMemo(
     () =>
@@ -37,11 +39,16 @@ export default function AdminDashboard({ onNavigate }) {
 
   return (
     <div className="space-y-8">
-      <section aria-label="Số liệu tổng quan" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label="Số liệu tổng quan" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <Stat
           label="Sản phẩm"
           value={products.length.toLocaleString('vi-VN')}
           hint={`${stats.visible} đang hiển thị trên cửa hàng`}
+        />
+        <Stat
+          label="Danh mục"
+          value={categories.length.toLocaleString('vi-VN')}
+          hint={`${stats.categoriesVisible} đang hiển thị trên cửa hàng`}
         />
         <Stat
           label="Tồn kho"

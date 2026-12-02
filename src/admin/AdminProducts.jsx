@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { PRODUCT_SLOTS, imageOptions, money } from '../lib/data'
-import { getProducts, resetProducts, saveProducts } from './adminStore'
+import { getCategories, getProducts, resetProducts, saveProducts } from './adminStore'
 
 const field =
   'mt-2 w-full border border-line bg-ink px-3 py-2.5 text-[13px] text-cream outline-none transition-colors duration-300 focus:border-gold'
@@ -25,6 +25,10 @@ function blankProduct() {
 
 export default function AdminProducts() {
   const [products, setProducts] = useState(() => getProducts())
+  const [categoryNames] = useState(() => {
+    const names = getCategories().map((category) => category.name)
+    return names.length ? names : ['Khác']
+  })
   const [draft, setDraft] = useState(null)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -43,7 +47,7 @@ export default function AdminProducts() {
 
   const openNew = () => {
     setError('')
-    setDraft(blankProduct())
+    setDraft({ ...blankProduct(), category: categoryNames[0] ?? 'Khác' })
   }
 
   const openEdit = (product) => {
@@ -214,12 +218,20 @@ export default function AdminProducts() {
 
             <label className={labelClass}>
               Danh mục
-              <input
-                type="text"
+              <select
                 value={draft.category}
                 onChange={(event) => setDraft({ ...draft, category: event.target.value })}
                 className={field}
-              />
+              >
+                {categoryNames.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+                {draft.category && !categoryNames.includes(draft.category) && (
+                  <option value={draft.category}>{draft.category} (chưa có trong danh mục)</option>
+                )}
+              </select>
             </label>
 
             <label className={labelClass}>

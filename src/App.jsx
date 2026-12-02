@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { CartProvider, useCart } from './lib/cart'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Statement from './components/Statement'
+import Categories from './components/Categories'
 import Collection from './components/Collection'
 import BestSellers from './components/BestSellers'
 import Craft from './components/Craft'
@@ -34,6 +36,7 @@ function Toast() {
 
 function Shell() {
   const { open } = useCart()
+  const [category, setCategory] = useState('all')
 
   return (
     <>
@@ -50,7 +53,8 @@ function Shell() {
         <main id="main">
           <Hero />
           <Statement />
-          <Collection />
+          <Categories active={category} onSelect={setCategory} />
+          <Collection category={category} onCategoryChange={setCategory} />
           <BestSellers />
           <Craft />
           <Stories />

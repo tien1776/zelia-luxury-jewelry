@@ -13,6 +13,7 @@ export const shippingOf = (amount) => (amount >= FREE_SHIPPING ? 0 : SHIPPING_FE
 export const navLinks = [
   { label: 'Trang chủ', href: '#top' },
   { label: 'Về Zélia', href: '#maison' },
+  { label: 'Danh mục', href: '#categories' },
   { label: 'Bộ sưu tập', href: '#collection' },
   { label: 'Đánh giá', href: '#reviews' },
 ]
@@ -41,6 +42,47 @@ export const imageOptions = [
   { value: '/images/earring-detail.jpg', label: 'Cận cảnh bông tai' },
   { value: '/images/atelier.jpg', label: 'Bàn chế tác' },
   { value: '/images/testimonial.jpg', label: 'Chân dung khách hàng' },
+]
+
+// Categories are a first-class list so the landing page can show a category
+// section and the admin can rename, hide or reorder them without touching code.
+// Products keep a category *name*; renaming a category updates those products.
+export const baseCategories = [
+  {
+    id: 'nhan',
+    name: 'Nhẫn',
+    description: 'Nhẫn đính hôn, nhẫn cưới và nhẫn tạo khối.',
+    image: '/images/collection-rings.jpg',
+    visible: true,
+  },
+  {
+    id: 'day-chuyen',
+    name: 'Dây chuyền',
+    description: 'Mặt dây và chuỗi vàng cho lớp trang sức hằng ngày.',
+    image: '/images/collection-necklaces.jpg',
+    visible: true,
+  },
+  {
+    id: 'bong-tai',
+    name: 'Bông tai',
+    description: 'Bông tai dáng rủ và tối giản, nhẹ như hơi thở.',
+    image: '/images/collection-earrings.jpg',
+    visible: true,
+  },
+  {
+    id: 'lac-tay',
+    name: 'Lắc tay',
+    description: 'Lắc tay mảnh, đeo riêng hoặc xếp lớp.',
+    image: '/images/secondary-bracelet.jpg',
+    visible: true,
+  },
+  {
+    id: 'vong-tay',
+    name: 'Vòng tay',
+    description: 'Vòng tay điêu khắc, đúc nguyên khối.',
+    image: '/images/secondary-bangles.jpg',
+    visible: true,
+  },
 ]
 
 // Single source of truth. The admin edits a localStorage copy of this array;
@@ -195,10 +237,10 @@ export const testimonials = [
 ]
 
 export const footerShop = [
-  { label: 'Nhẫn', href: '#collection' },
-  { label: 'Dây chuyền', href: '#collection' },
-  { label: 'Bông tai', href: '#collection' },
-  { label: 'Lắc tay', href: '#collection' },
+  { label: 'Nhẫn', href: '#categories' },
+  { label: 'Dây chuyền', href: '#categories' },
+  { label: 'Bông tai', href: '#categories' },
+  { label: 'Lắc tay', href: '#categories' },
 ]
 
 export const footerMaison = [

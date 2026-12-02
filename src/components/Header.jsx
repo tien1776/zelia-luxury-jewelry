@@ -60,7 +60,7 @@ export default function Header() {
         <div className="container-luxe">
           <div className="grid h-20 grid-cols-[1fr_auto_1fr] items-center lg:h-24">
             <nav aria-label="Điều hướng chính" className="hidden lg:block">
-              <ul className="flex items-center gap-6 xl:gap-9">
+              <ul className="flex items-center gap-4 xl:gap-9">
                 {navLinks.map((link) => (
                   <li key={link.href}>
                     <a

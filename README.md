@@ -57,10 +57,12 @@ src/
     AdminLayout.jsx  # sidebar, topbar, sign out
     AdminDashboard.jsx
     AdminProducts.jsx # add/edit/delete/hide products, restore defaults
+    AdminCategories.jsx # category CRUD; rename follows through to products
     AdminOrders.jsx  # demo orders created from the bag
   components/
     Header.jsx       # fixed header, mobile drawer, bag trigger
     CartDrawer.jsx   # slide-in bag: quantities, VAT, shipping, total, checkout
+    Categories.jsx   # category grid, selects a filter and scrolls to the collection
     Hero.jsx
     Statement.jsx
     Collection.jsx   # oval feature carousel + product grid
@@ -96,6 +98,10 @@ src/
   (`zelia.admin.subscribers.v1`). Everything is client-side demo data — no real
   auth, no server, no payment. On a static host, configure an SPA rewrite so
   `/admin` serves `index.html`.
+- Categories are stored separately (`zelia.admin.categories.v1`) and seeded from
+  `baseCategories`. The landing grid and collection chips filter products by
+  category name; renaming a category updates matching products, and deletion is
+  blocked while any product still uses it.
 - Motion respects `prefers-reduced-motion`.
 - Bag / newsletter / carousels / admin are client-side only; wire them to a
   real commerce backend before launch.

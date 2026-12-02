@@ -1,6 +1,7 @@
 const nav = [
   { id: 'dashboard', label: 'Tổng quan' },
   { id: 'products', label: 'Sản phẩm' },
+  { id: 'categories', label: 'Danh mục' },
   { id: 'orders', label: 'Đơn hàng' },
 ]
 
