@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { imageOptions } from '../lib/data'
+import { useMemo, useState } from 'react'
+import { countByCategory, imageOptions } from '../lib/data'
 import {
   getCategories,
   getProducts,
@@ -7,10 +7,7 @@ import {
   saveCategories,
   saveProducts,
 } from './adminStore'
-
-const field =
-  'mt-2 w-full border border-line bg-ink px-3 py-2.5 text-[13px] text-cream outline-none transition-colors duration-300 focus:border-gold'
-const labelClass = 'eyebrow block'
+import { field, labelClass, useFlashNotice } from './adminUi'
 
 function blankCategory() {
   return {
@@ -27,15 +24,10 @@ export default function AdminCategories() {
   const [products, setProducts] = useState(() => getProducts())
   const [draft, setDraft] = useState(null)
   const [error, setError] = useState('')
-  const [notice, setNotice] = useState('')
+  const [notice, setNotice] = useFlashNotice()
+  const counts = useMemo(() => countByCategory(products), [products])
 
-  useEffect(() => {
-    if (!notice) return
-    const timer = window.setTimeout(() => setNotice(''), 4000)
-    return () => window.clearTimeout(timer)
-  }, [notice])
-
-  const countFor = (name) => products.filter((product) => product.category === name).length
+  const countFor = (name) => counts[name] ?? 0
 
   const commit = (next, message) => {
     saveCategories(next)

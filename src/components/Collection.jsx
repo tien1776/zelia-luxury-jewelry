@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { money } from '../lib/data'
-import { getCategories, getProducts, getSlotProducts } from '../admin/adminStore'
+import { countByCategory, isVisible, money } from '../lib/data'
+import { getCategories, getProducts, pickSlotProducts } from '../admin/adminStore'
 import { useCart } from '../lib/cart'
 import ProductCard from './ProductCard'
 import Reveal from './Reveal'
@@ -16,17 +16,14 @@ const chipClass = (active) =>
 export default function Collection({ category = 'all', onCategoryChange = () => {} }) {
   const [index, setIndex] = useState(0)
   const { add } = useCart()
-  const signatureSlides = useMemo(() => getSlotProducts('signature'), [])
-  const collectionPieces = useMemo(() => getSlotProducts('collection'), [])
-  const collectionShelf = useMemo(() => getSlotProducts('shelf'), [])
-  const categories = useMemo(
-    () => getCategories().filter((entry) => entry.visible !== false),
-    [],
-  )
-  const products = useMemo(
-    () => getProducts().filter((entry) => entry.visible !== false),
-    [],
-  )
+  // One catalog read feeds the slots, the filter and the counts.
+  const catalog = useMemo(() => getProducts(), [])
+  const signatureSlides = useMemo(() => pickSlotProducts(catalog, 'signature'), [catalog])
+  const collectionPieces = useMemo(() => pickSlotProducts(catalog, 'collection'), [catalog])
+  const collectionShelf = useMemo(() => pickSlotProducts(catalog, 'shelf'), [catalog])
+  const categories = useMemo(() => getCategories().filter(isVisible), [])
+  const products = useMemo(() => catalog.filter(isVisible), [catalog])
+  const counts = useMemo(() => countByCategory(products), [products])
 
   const active =
     signatureSlides[index] ?? signatureSlides[0] ?? collectionPieces[0] ?? collectionShelf[0]
@@ -37,7 +34,7 @@ export default function Collection({ category = 'all', onCategoryChange = () => 
     ? products.filter((entry) => entry.category === activeCategory.name)
     : []
 
-  const countFor = (name) => products.filter((entry) => entry.category === name).length
+  const countFor = (name) => counts[name] ?? 0
 
   const move = (delta) => {
     if (slides.length < 2) return

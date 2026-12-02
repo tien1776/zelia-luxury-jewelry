@@ -1,19 +1,15 @@
 import { useMemo } from 'react'
+import { countByCategory, isVisible } from '../lib/data'
 import { getCategories, getProducts } from '../admin/adminStore'
 import Reveal from './Reveal'
 import Icon from './Icon'
 
 export default function Categories({ active = 'all', onSelect }) {
-  const categories = useMemo(
-    () => getCategories().filter((category) => category.visible !== false),
-    [],
-  )
-  const products = useMemo(
-    () => getProducts().filter((product) => product.visible !== false),
-    [],
-  )
+  const categories = useMemo(() => getCategories().filter(isVisible), [])
+  const products = useMemo(() => getProducts().filter(isVisible), [])
+  const counts = useMemo(() => countByCategory(products), [products])
 
-  const countFor = (name) => products.filter((product) => product.category === name).length
+  const countFor = (name) => counts[name] ?? 0
 
   const select = (name) => {
     onSelect?.(name)

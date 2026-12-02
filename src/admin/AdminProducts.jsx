@@ -1,10 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { PRODUCT_SLOTS, imageOptions, money } from '../lib/data'
 import { getCategories, getProducts, resetProducts, saveProducts } from './adminStore'
-
-const field =
-  'mt-2 w-full border border-line bg-ink px-3 py-2.5 text-[13px] text-cream outline-none transition-colors duration-300 focus:border-gold'
-const labelClass = 'eyebrow block'
+import { field, labelClass, useFlashNotice } from './adminUi'
 
 const slotLabel = Object.fromEntries(PRODUCT_SLOTS.map((slot) => [slot.id, slot.label]))
 
@@ -13,7 +10,6 @@ function blankProduct() {
     id: `piece-${Date.now().toString(36)}`,
     name: '',
     price: '',
-    category: 'Nhẫn',
     material: '',
     description: '',
     image: imageOptions[0].value,
@@ -25,19 +21,13 @@ function blankProduct() {
 
 export default function AdminProducts() {
   const [products, setProducts] = useState(() => getProducts())
-  const [categoryNames] = useState(() => {
+  const categoryNames = useMemo(() => {
     const names = getCategories().map((category) => category.name)
     return names.length ? names : ['Khác']
-  })
+  }, [])
   const [draft, setDraft] = useState(null)
   const [error, setError] = useState('')
-  const [notice, setNotice] = useState('')
-
-  useEffect(() => {
-    if (!notice) return
-    const timer = window.setTimeout(() => setNotice(''), 4000)
-    return () => window.clearTimeout(timer)
-  }, [notice])
+  const [notice, setNotice] = useFlashNotice()
 
   const commit = (next, message) => {
     saveProducts(next)

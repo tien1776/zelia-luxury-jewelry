@@ -2,6 +2,18 @@
 // customer reads goes through money() for the Vietnamese thousands dot.
 export const money = (value) => `$${value.toLocaleString('vi-VN')}`
 
+// Shared visibility rule for products and categories. Anything without an
+// explicit `false` is treated as visible, so older stored records keep working.
+export const isVisible = (entry) => entry.visible !== false
+
+// One pass instead of filtering the whole catalog once per category.
+export const countByCategory = (products) =>
+  products.reduce((counts, product) => {
+    const name = product.category
+    counts[name] = (counts[name] ?? 0) + 1
+    return counts
+  }, {})
+
 // Checkout estimates for the Antwerp maison. Jewellery is standard-rated in
 // Belgium (21%); this is a demo figure, so keep the rate in one place.
 export const TAX_RATE = 0.21

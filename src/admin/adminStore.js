@@ -1,4 +1,4 @@
-import { baseCatalog, baseCategories } from '../lib/data'
+import { baseCatalog, baseCategories, isVisible } from '../lib/data'
 
 // Demo-only client storage. No real auth, no server: everything lives in this
 // browser's localStorage / sessionStorage.
@@ -90,10 +90,14 @@ export function resetCategories() {
   remove(CATEGORIES_KEY)
 }
 
-export function getSlotProducts(slot) {
-  return getProducts().filter(
-    (product) => product.visible !== false && Array.isArray(product.slots) && product.slots.includes(slot),
+export function pickSlotProducts(products, slot) {
+  return products.filter(
+    (product) => isVisible(product) && Array.isArray(product.slots) && product.slots.includes(slot),
   )
+}
+
+export function getSlotProducts(slot) {
+  return pickSlotProducts(getProducts(), slot)
 }
 
 export function getOrders() {

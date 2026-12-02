@@ -1,9 +1,7 @@
 import { useMemo } from 'react'
-import { money } from '../lib/data'
+import { isVisible, money } from '../lib/data'
 import { getCategories, getOrders, getProducts, getSubscribers } from './adminStore'
-
-const formatDate = (iso) =>
-  new Date(iso).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })
+import { formatDate } from './adminUi'
 
 function Stat({ label, value, hint }) {
   return (
@@ -23,8 +21,8 @@ export default function AdminDashboard({ onNavigate }) {
 
   const stats = useMemo(() => {
     const stock = products.reduce((total, product) => total + (Number(product.stock) || 0), 0)
-    const visible = products.filter((product) => product.visible !== false).length
-    const categoriesVisible = categories.filter((category) => category.visible !== false).length
+    const visible = products.filter(isVisible).length
+    const categoriesVisible = categories.filter(isVisible).length
     const revenue = orders.reduce((total, order) => total + (Number(order.total) || 0), 0)
     return { stock, visible, categoriesVisible, revenue }
   }, [products, categories, orders])

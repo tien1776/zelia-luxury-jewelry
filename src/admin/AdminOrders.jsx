@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import { money } from '../lib/data'
 import { getOrders } from './adminStore'
-
-const formatDate = (iso) =>
-  new Date(iso).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })
+import { formatDate } from './adminUi'
 
 export default function AdminOrders() {
   const [orders, setOrders] = useState(() => getOrders())
