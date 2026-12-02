@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { addSubscriber } from '../admin/adminStore'
 import Reveal from './Reveal'
 import Icon from './Icon'
 
@@ -19,6 +20,7 @@ export default function Newsletter() {
     }
 
     setError('')
+    addSubscriber(email.trim())
     setSent(true)
     setEmail('')
   }

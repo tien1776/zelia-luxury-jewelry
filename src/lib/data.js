@@ -17,87 +17,135 @@ export const navLinks = [
   { label: 'Đánh giá', href: '#reviews' },
 ]
 
-export const heroLabels = [
-  'Vượt thời gian',
-  'Tinh xảo',
-  'Bền bỉ',
-  'Thuần khiết',
+export const heroLabels = ['Vượt thời gian', 'Tinh xảo', 'Bền bỉ', 'Thuần khiết']
+
+export const PRODUCT_SLOTS = [
+  { id: 'signature', label: 'Ảnh chủ đạo' },
+  { id: 'collection', label: 'Bộ sưu tập' },
+  { id: 'shelf', label: 'Kệ sản phẩm' },
+  { id: 'bestseller', label: 'Bán chạy' },
 ]
 
-export const collectionFeature = {
-  id: 'grace-ring',
-  name: 'Nhẫn Grace',
-  price: 2480,
-  material: 'Vàng 18k · kim cương cổ',
-  description:
-    'Nhẫn vàng 18k chạm khắc thủ công, đính một viên kim cương cổ — tuyển từng viên theo cách nó giữ ánh sáng.',
-  image: '/images/collection-rings.jpg',
-}
+export const imageOptions = [
+  { value: '/images/collection-rings.jpg', label: 'Nhẫn vàng trên đá than' },
+  { value: '/images/collection-necklaces.jpg', label: 'Dây chuyền trên vải tối' },
+  { value: '/images/collection-earrings.jpg', label: 'Bông tai vàng' },
+  { value: '/images/product-ring.jpg', label: 'Nhẫn kim cương' },
+  { value: '/images/product-pendant.jpg', label: 'Mặt dây chuyền' },
+  { value: '/images/product-bracelet.jpg', label: 'Lắc tay đá quý' },
+  { value: '/images/product-cuff.jpg', label: 'Vòng tay vàng' },
+  { value: '/images/bestseller-product.jpg', label: 'Nhẫn bán chạy' },
+  { value: '/images/secondary-bracelet.jpg', label: 'Lắc tay mới' },
+  { value: '/images/secondary-necklace.jpg', label: 'Dây chuyền xếp lớp' },
+  { value: '/images/secondary-bangles.jpg', label: 'Vòng bangles' },
+  { value: '/images/earring-detail.jpg', label: 'Cận cảnh bông tai' },
+  { value: '/images/atelier.jpg', label: 'Bàn chế tác' },
+  { value: '/images/testimonial.jpg', label: 'Chân dung khách hàng' },
+]
 
-export const collectionPieces = [
+// Single source of truth. The admin edits a localStorage copy of this array;
+// the landing page reads the merged copy through adminStore.getProducts().
+export const baseCatalog = [
+  {
+    id: 'grace-ring',
+    name: 'Nhẫn Grace',
+    price: 2480,
+    category: 'Nhẫn',
+    material: 'Vàng 18k tái chế · 0,42ct',
+    description:
+      'Mẫu được hỏi nhiều nhất của Zélia. Bản nhẫn vàng bản lớn, đính đá thủ công và hoàn thiện mặt trong nhám mờ để đeo nhẹ như không.',
+    image: '/images/collection-rings.jpg',
+    stock: 12,
+    visible: true,
+    slots: ['signature', 'bestseller'],
+  },
+  {
+    id: 'baroque-necklace',
+    name: 'Dây chuyền Baroque',
+    price: 1960,
+    category: 'Dây chuyền',
+    material: 'Vàng 18k · ngọc trai baroque',
+    description:
+      'Chuỗi mắt vàng mềm mại, kết thúc bằng một viên ngọc trai baroque nằm ngay dưới xương quai xanh.',
+    image: '/images/collection-necklaces.jpg',
+    stock: 6,
+    visible: true,
+    slots: ['signature'],
+  },
   {
     id: 'aura-drops',
     name: 'Bông tai Aura',
     price: 489,
+    category: 'Bông tai',
+    material: 'Vàng 18k · đá nhỏ',
     description:
       'Bông tai nhẹ như hơi thở, bắt sáng và ôm trọn đường cổ mà không cần phô trương.',
     image: '/images/collection-earrings.jpg',
+    stock: 24,
+    visible: true,
+    slots: ['collection'],
   },
   {
     id: 'fluidity-ring',
     name: 'Nhẫn Fluidity',
     price: 589,
+    category: 'Nhẫn',
+    material: 'Vàng 18k đúc tay',
     description:
       'Dáng vẻ hữu cơ đúc từ một lần rót vàng nóng chảy, rồi hoàn thiện bằng tay trên bàn nguội.',
     image: '/images/product-ring.jpg',
+    stock: 18,
+    visible: true,
+    slots: ['collection'],
   },
-]
-
-export const collectionShelf = [
   {
     id: 'lumen-bracelet',
     name: 'Lắc tay Lumen',
     price: 1240,
+    category: 'Lắc tay',
+    material: 'Vàng 18k · 0,18ct',
+    description:
+      'Chuỗi mắt vàng nối tay, đính ba viên đá lớn dần. Làm để đeo mỗi ngày và không cần tháo ra.',
     image: '/images/secondary-bracelet.jpg',
+    stock: 15,
+    visible: true,
+    slots: ['shelf', 'bestseller'],
   },
   {
     id: 'nocturne-necklace',
     name: 'Dây chuyền Nocturne',
     price: 960,
+    category: 'Dây chuyền',
+    material: 'Vàng 18k · kim cương',
+    description: 'Dây chuyền mảnh với mặt đá nhỏ, nằm gọn dưới xương quai xanh.',
     image: '/images/secondary-necklace.jpg',
+    stock: 9,
+    visible: true,
+    slots: ['shelf'],
   },
   {
     id: 'sculpt-cuff',
     name: 'Vòng tay Sculpt',
     price: 1780,
+    category: 'Vòng tay',
+    material: 'Vàng 18k đúc nguyên khối',
+    description: 'Vòng tay dáng điêu khắc, đúc nguyên khối rồi đánh bóng từng cung.',
     image: '/images/secondary-bangles.jpg',
+    stock: 4,
+    visible: true,
+    slots: ['shelf'],
   },
   {
     id: 'solstice-drops',
     name: 'Bông tai Solstice',
     price: 640,
+    category: 'Bông tai',
+    material: 'Vàng 18k · kim cương',
+    description: 'Bông tai dài với viên đá rủ nhẹ, bắt sáng theo từng cử động.',
     image: '/images/earring-detail.jpg',
-  },
-]
-
-export const bestSellers = [
-  {
-    id: 'grace-ring',
-    name: 'Nhẫn Grace',
-    price: 2480,
-    material: 'Vàng 18k tái chế · 0,42ct',
-    description:
-      'Mẫu được hỏi nhiều nhất của Zélia. Bản nhẫn vàng bản lớn, đính đá thủ công và hoàn thiện mặt trong nhám mờ để đeo nhẹ như không.',
-    image: '/images/bestseller-product.jpg',
-  },
-  {
-    id: 'lumen-bracelet',
-    name: 'Lắc tay Lumen',
-    price: 1240,
-    material: 'Vàng 18k · 0,18ct',
-    description:
-      'Chuỗi mắt vàng nối tay, đính ba viên đá lớn dần. Làm để đeo mỗi ngày và không cần tháo ra.',
-    image: '/images/product-cuff.jpg',
+    stock: 3,
+    visible: true,
+    slots: ['shelf'],
   },
 ]
 

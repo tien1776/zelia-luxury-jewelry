@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { createOrder } from '../admin/adminStore'
 import { shippingOf, taxOf } from './data'
 
 const CartContext = createContext(null)
@@ -37,6 +38,7 @@ export function CartProvider({ children }) {
   const [items, setItems] = useState(readStoredItems)
   const [open, setOpen] = useState(false)
   const [toast, setToast] = useState('')
+  const [lastOrder, setLastOrder] = useState(null)
   const timer = useRef(null)
   const returnFocusRef = useRef(null)
 
@@ -50,6 +52,7 @@ export function CartProvider({ children }) {
     (product) => {
       if (!product?.id || typeof product.price !== 'number') return
 
+      setLastOrder(null)
       setItems((current) => {
         const existing = current.find((item) => item.id === product.id)
         if (existing) {
@@ -113,6 +116,16 @@ export function CartProvider({ children }) {
   const shipping = useMemo(() => shippingOf(subtotal), [subtotal])
   const total = subtotal + tax + shipping
 
+  const checkout = useCallback(() => {
+    if (!items.length) return null
+
+    const order = createOrder({ items, subtotal, tax, shipping, total })
+    setItems([])
+    setLastOrder(order)
+    announce(`Đơn ${order.id} đã được ghi nhận`)
+    return order
+  }, [items, subtotal, tax, shipping, total, announce])
+
   const value = useMemo(
     () => ({
       items,
@@ -121,6 +134,8 @@ export function CartProvider({ children }) {
       tax,
       shipping,
       total,
+      lastOrder,
+      checkout,
       add,
       remove,
       setQty,
@@ -138,6 +153,8 @@ export function CartProvider({ children }) {
       tax,
       shipping,
       total,
+      lastOrder,
+      checkout,
       add,
       remove,
       setQty,

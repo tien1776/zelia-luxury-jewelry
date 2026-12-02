@@ -49,10 +49,18 @@ src/
   index.css          # theme tokens, base + component classes
   lib/
     cart.jsx         # bag state, quantities, localStorage, drawer open/close
-    data.js          # page copy, products, money()
+    data.js          # catalog, page copy, tax/shipping, money()
+  admin/
+    adminStore.js    # demo localStorage: products, orders, subscribers, session
+    AdminApp.jsx     # /admin shell: login gate + section switch
+    AdminLogin.jsx   # demo password form (123456)
+    AdminLayout.jsx  # sidebar, topbar, sign out
+    AdminDashboard.jsx
+    AdminProducts.jsx # add/edit/delete/hide products, restore defaults
+    AdminOrders.jsx  # demo orders created from the bag
   components/
     Header.jsx       # fixed header, mobile drawer, bag trigger
-    CartDrawer.jsx   # slide-in bag: quantities, remove, subtotal
+    CartDrawer.jsx   # slide-in bag: quantities, VAT, shipping, total, checkout
     Hero.jsx
     Statement.jsx
     Collection.jsx   # oval feature carousel + product grid
@@ -79,7 +87,15 @@ src/
   `subtotal + VAT + shipping`.
 - The bag persists in `localStorage` (`zelia.cart.v1`) and opens as a right-hand
   dialog with a focus trap, `Escape` to close, and focus returned to the
-  trigger. Checkout is a demo button until a payment provider is connected.
+  trigger. Completing checkout creates a demo order and opens a confirmation
+  in the drawer.
+- Admin panel lives at `/admin` (password `123456`, session kept in
+  `sessionStorage`). It reads and writes `localStorage`: products
+  (`zelia.admin.products.v1`, merged into the landing page), orders
+  (`zelia.admin.orders.v1`) and newsletter subscribers
+  (`zelia.admin.subscribers.v1`). Everything is client-side demo data — no real
+  auth, no server, no payment. On a static host, configure an SPA rewrite so
+  `/admin` serves `index.html`.
 - Motion respects `prefers-reduced-motion`.
-- Bag / newsletter / carousels are client-side only; wire them to a real
-  commerce backend before launch.
+- Bag / newsletter / carousels / admin are client-side only; wire them to a
+  real commerce backend before launch.

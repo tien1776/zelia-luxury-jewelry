@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { bestSellers, money } from '../lib/data'
+import { useMemo, useState } from 'react'
+import { money } from '../lib/data'
+import { getSlotProducts } from '../admin/adminStore'
 import { useCart } from '../lib/cart'
 import Reveal from './Reveal'
 import Icon from './Icon'
@@ -7,11 +8,15 @@ import Icon from './Icon'
 export default function BestSellers() {
   const [index, setIndex] = useState(0)
   const { add } = useCart()
-  const piece = bestSellers[index]
+  const pieces = useMemo(() => getSlotProducts('bestseller'), [])
+  const piece = pieces[index] ?? pieces[0]
 
   const move = (delta) => {
-    setIndex((current) => (current + delta + bestSellers.length) % bestSellers.length)
+    if (pieces.length < 2) return
+    setIndex((current) => (current + delta + pieces.length) % pieces.length)
   }
+
+  if (!piece) return null
 
   return (
     <section className="border-t border-line/70 py-20 lg:py-28">
@@ -83,7 +88,7 @@ export default function BestSellers() {
                 <Icon name="arrowRight" size={15} />
               </button>
               <span className="ml-2 text-[10px] uppercase tracking-[0.22em] text-muted tabular-nums">
-                {String(index + 1).padStart(2, '0')} / {String(bestSellers.length).padStart(2, '0')}
+                {String(index + 1).padStart(2, '0')} / {String(pieces.length).padStart(2, '0')}
               </span>
             </div>
 

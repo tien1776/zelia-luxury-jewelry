@@ -1,39 +1,27 @@
-import { useState } from 'react'
-import { collectionPieces, collectionShelf, money } from '../lib/data'
+import { useMemo, useState } from 'react'
+import { money } from '../lib/data'
+import { getSlotProducts } from '../admin/adminStore'
 import { useCart } from '../lib/cart'
 import ProductCard from './ProductCard'
 import Reveal from './Reveal'
 import Icon from './Icon'
 
-const signatureSlides = [
-  {
-    id: 'grace-ring',
-    name: 'Nhẫn Grace',
-    price: 2480,
-    description:
-      'Nhẫn vàng 18k chạm khắc thủ công, đính một viên kim cương cổ — tuyển từng viên theo cách nó giữ ánh sáng.',
-    image: '/images/collection-rings.jpg',
-    alt: 'Ba chiếc nhẫn vàng 18k tạo khối, đặt trên phiến đá than xù xì',
-  },
-  {
-    id: 'baroque-necklace',
-    name: 'Dây chuyền Baroque',
-    price: 1960,
-    description:
-      'Chuỗi mắt vàng mềm mại, kết thúc bằng một viên ngọc trai baroque nằm ngay dưới xương quai xanh.',
-    image: '/images/collection-necklaces.jpg',
-    alt: 'Dây chuyền vàng có mặt đá nằm trên nền vải tối',
-  },
-]
-
 export default function Collection() {
   const [index, setIndex] = useState(0)
   const { add } = useCart()
-  const active = signatureSlides[index]
+  const signatureSlides = useMemo(() => getSlotProducts('signature'), [])
+  const collectionPieces = useMemo(() => getSlotProducts('collection'), [])
+  const collectionShelf = useMemo(() => getSlotProducts('shelf'), [])
+  const active =
+    signatureSlides[index] ?? signatureSlides[0] ?? collectionPieces[0] ?? collectionShelf[0]
+  const slides = signatureSlides.length ? signatureSlides : active ? [active] : []
 
   const move = (delta) => {
-    setIndex((current) => (current + delta + signatureSlides.length) % signatureSlides.length)
+    if (slides.length < 2) return
+    setIndex((current) => (current + delta + slides.length) % slides.length)
   }
+
+  if (!active) return null
 
   return (
     <section id="collection" className="border-t border-line/70 py-20 lg:py-28">
@@ -61,7 +49,7 @@ export default function Collection() {
                 <img
                   key={active.image}
                   src={active.image}
-                  alt={active.alt}
+                  alt={active.alt ?? `${active.name} — trang sức ZÉLIA`}
                   loading="lazy"
                   width="700"
                   height="933"
@@ -73,7 +61,8 @@ export default function Collection() {
                 type="button"
                 onClick={() => move(-1)}
                 aria-label="Món chủ đạo trước"
-                className="absolute left-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-cream/25 bg-ink/60 text-cream backdrop-blur-sm transition-colors duration-300 hover:border-gold hover:text-gold-2"
+                disabled={slides.length < 2}
+                className="absolute left-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-cream/25 bg-ink/60 text-cream backdrop-blur-sm transition-colors duration-300 hover:border-gold hover:text-gold-2 disabled:hidden"
               >
                 <Icon name="arrowLeft" size={16} />
               </button>
@@ -81,7 +70,8 @@ export default function Collection() {
                 type="button"
                 onClick={() => move(1)}
                 aria-label="Món chủ đạo tiếp theo"
-                className="absolute right-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-cream/25 bg-ink/60 text-cream backdrop-blur-sm transition-colors duration-300 hover:border-gold hover:text-gold-2"
+                disabled={slides.length < 2}
+                className="absolute right-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-cream/25 bg-ink/60 text-cream backdrop-blur-sm transition-colors duration-300 hover:border-gold hover:text-gold-2 disabled:hidden"
               >
                 <Icon name="arrowRight" size={16} />
               </button>
@@ -106,7 +96,7 @@ export default function Collection() {
             <div className="mt-6 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-muted tabular-nums">
               <span className="text-gold-2">{String(index + 1).padStart(2, '0')}</span>
               <span className="h-px w-12 bg-line" aria-hidden="true" />
-              <span>{String(signatureSlides.length).padStart(2, '0')}</span>
+              <span>{String(slides.length).padStart(2, '0')}</span>
             </div>
           </Reveal>
 

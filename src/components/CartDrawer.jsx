@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { FREE_SHIPPING, TAX_RATE, money } from '../lib/data'
 import { useCart } from '../lib/cart'
 import Icon from './Icon'
@@ -11,6 +11,8 @@ export default function CartDrawer() {
     tax,
     shipping,
     total,
+    lastOrder,
+    checkout,
     open,
     closeCart,
     setQty,
@@ -19,7 +21,6 @@ export default function CartDrawer() {
   } = useCart()
   const panelRef = useRef(null)
   const closeRef = useRef(null)
-  const [notice, setNotice] = useState('')
 
   useEffect(() => {
     if (!open) return
@@ -70,10 +71,6 @@ export default function CartDrawer() {
     }
   }, [open, closeCart, returnFocusRef])
 
-  useEffect(() => {
-    if (open) setNotice('')
-  }, [open])
-
   const remaining = Math.max(0, FREE_SHIPPING - subtotal)
 
   return (
@@ -117,14 +114,39 @@ export default function CartDrawer() {
 
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-10 text-center">
-            <span className="diamond" aria-hidden="true" />
-            <p className="display text-[1.5rem] leading-tight text-cream">Giỏ của bạn đang trống.</p>
-            <p className="max-w-[16rem] text-[13px] leading-relaxed text-muted">
-              Mỗi món đều được chế tác thủ công và chỉ bắt đầu làm khi có người đặt.
-            </p>
-            <a href="#collection" onClick={closeCart} className="btn btn-ghost mt-2">
-              Xem bộ sưu tập
-            </a>
+            {lastOrder ? (
+              <>
+                <span className="grid h-12 w-12 place-items-center rounded-full border border-gold/40 text-gold-2">
+                  <Icon name="check" size={20} />
+                </span>
+                <p className="display text-[1.5rem] leading-tight text-cream">Đơn đã được ghi nhận.</p>
+                <p className="text-[12px] text-muted">
+                  Mã đơn <span className="tabular-nums text-gold-2">{lastOrder.id}</span>
+                </p>
+                <p className="max-w-[17rem] text-[13px] leading-relaxed text-muted">
+                  Tổng thanh toán {money(lastOrder.total)} — đã gồm VAT và vận chuyển.
+                </p>
+                <p className="max-w-[17rem] text-[11px] leading-relaxed text-muted">
+                  Bản demo: đơn chỉ lưu trên trình duyệt này và hiển thị trong trang quản trị.
+                </p>
+                <button type="button" onClick={closeCart} className="btn btn-ghost mt-2">
+                  Tiếp tục mua sắm
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="diamond" aria-hidden="true" />
+                <p className="display text-[1.5rem] leading-tight text-cream">
+                  Giỏ của bạn đang trống.
+                </p>
+                <p className="max-w-[16rem] text-[13px] leading-relaxed text-muted">
+                  Mỗi món đều được chế tác thủ công và chỉ bắt đầu làm khi có người đặt.
+                </p>
+                <a href="#collection" onClick={closeCart} className="btn btn-ghost mt-2">
+                  Xem bộ sưu tập
+                </a>
+              </>
+            )}
           </div>
         ) : (
           <ul className="flex-1 divide-y divide-line/80 overflow-y-auto overscroll-contain px-6">
@@ -221,14 +243,14 @@ export default function CartDrawer() {
               <span className="text-[1.2rem] tabular-nums text-cream">{money(total)}</span>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setNotice(`Bản demo — tổng ước tính ${money(total)} (đã gồm VAT).`)}
-              className="btn btn-primary mt-5 w-full"
-            >
+            <button type="button" onClick={checkout} className="btn btn-primary mt-5 w-full">
               Thanh toán {money(total)}
               <Icon name="arrowRight" size={14} />
             </button>
+
+            <p className="mt-3 text-center text-[11px] leading-relaxed text-muted">
+              Bản demo — chưa kết nối cổng thanh toán. Đơn sẽ được ghi vào trang quản trị.
+            </p>
 
             <button
               type="button"
@@ -237,13 +259,6 @@ export default function CartDrawer() {
             >
               Tiếp tục mua sắm
             </button>
-
-            <p
-              role="status"
-              className={`mt-3 text-center text-[11px] text-gold-2 ${notice ? '' : 'sr-only'}`}
-            >
-              {notice}
-            </p>
           </div>
         )}
       </div>

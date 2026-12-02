@@ -125,6 +125,14 @@ export default function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="/admin"
+                className="text-[11px] text-muted transition-colors duration-300 hover:text-gold-2"
+              >
+                Quản trị
+              </a>
+            </li>
           </ul>
         </div>
 
